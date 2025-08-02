@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GMAT Verbal Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>GMAT Verbal Quiz</h1>
+    </header>
+
+    <!-- ─── CONFIG ──────────────────────────────────────────────── -->
+    <section class="card config" id="config">
+      <label>
+        <span class="label">Select section</span>
+        <select id="sectionSelect">
+          <option value="all">All</option>
+          <option value="rc">Reading Comprehension</option>
+          <option value="cr">Critical Reasoning</option>
+        </select>
+      </label>
+
+      <label>
+        <span class="label">Timer mode</span>
+        <select id="timerMode">
+          <option value="none">None</option>
+          <option value="section">Per section</option>
+          <option value="question">Per question</option>
+        </select>
+      </label>
+
+      <label>
+        <span class="label">Feedback mode</span>
+        <select id="feedbackMode">
+          <option value="immediate">Immediate</option>
+          <option value="end">After quiz</option>
+        </select>
+      </label>
+
+      <button id="startBtn" class="primary">Start quiz</button>
+    </section>
+
+    <!-- ─── QUIZ ────────────────────────────────────────────────── -->
+    <section id="quizContainer" class="hidden">
+      <div id="timer" class="timer hidden"></div>
+      <article id="passage" class="passage hidden"></article>
+
+      <article id="questionBlock" class="card question-block"></article>
+
+      <div class="controls hidden">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+        <button id="submitBtn" class="primary">Submit answer</button>
+        <button id="finishBtn" class="danger">Finish</button>
+      </div>
+    </section>
+
+    <!-- ─── RESULTS ─────────────────────────────────────────────── -->
+    <section id="results" class="hidden">
+      <h2>Results</h2>
+      <p id="scoreDisplay"></p>
+      <div id="resultsDetail"></div>
+      <button id="restartBtn" class="primary">Retake quiz</button>
+    </section>
+
+    <!-- DATA + LOGIC -->
+    <script src="quiz_data_with_passages.js" defer></script>
+    <script src="quiz.js" defer></script>
+  </body>
+</html>
